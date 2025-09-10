@@ -1,0 +1,83 @@
+body {
+    background-color: #0f172a;
+    font-family: 'Segoe UI', sans-serif;
+    color: white;
+    display: flex;
+    justify-content: center;
+    padding: 40px;
+}
+.container {
+    background-color: #1e293b;
+    padding: 30px;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 600px;
+}
+h1, h2 {
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+input[type="text"] {
+    flex: 1;
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+    background-color: #334155;
+    color: white;
+}
+button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    background-color: black;
+    color: white;
+    cursor: pointer;
+}
+.task {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+.task.done {
+    background-color: #22c55e;
+    color: white;
+}
+.task.pending {
+    background-color: #ef4444;
+    color: white;
+}
+.icons a {
+    margin-left: 10px;
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+}
+
+.header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.logout-box form {
+    background-color: #1b1f23;
+    padding: 8px 16px;
+    border-radius: 8px;
+}
+
+.logout-box button {
+    background: none;
+    border: none;
+    color: #90ee90;
+    font-weight: bold;
+    cursor: pointer;
+}

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Get Things Done?</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'todoapp/style.css' %}">
+</head>
+<body>
+    <div class="container">
+        <h1>Get Things Done?</h1>
+        <form method="POST" action="{% url 'add_task' %}">
+            {% csrf_token %}
+            <input type="text" name="title" placeholder="What is the task today?" required>
+            <button type="submit">Add Task</button>
+        </form>
+
+        <div class="logout-box">
+            <form method="POST" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit">Logout</button>
+            </form>
+        </div>
+
+        {% for task in tasks %}
+            <div class="task {% if task.is_done %}done{% else %}pending{% endif %}">
+                <span>{{ task.title }}</span>
+                <div class="icons">
+                    <a href="{% url 'edit_task' task.id %}">✎</a>
+                    <a href="{% url 'delete_task' task.id %}">🗑</a>
+                </div>
+            </div>
+        {% empty %}
+            <p>No tasks yet!</p>
+        {% endfor %}
+    </div>
+</body>
+</html>

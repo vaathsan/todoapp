@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SignUp</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'todoapp/style.css' %}">
+</head>
+<body>
+    <div class="container">
+        <h2>SignUp</h2>
+        <form method="POST">
+            {% csrf_token %}
+            <input type="text" name="username" placeholder="Enter Your Full Name" required>
+            <input type="email" name="email" placeholder="Enter Your Mail ID" required>
+            <input type="password" name="password" placeholder="Enter Password" required>
+            <button type="submit">SignUp</button>
+        </form>
+        <p style="margin-top: 10px; color: #8e98a9;">
+            Already have an account? <a href="/login/" style="color: #90ee90;">Login</a>
+        </p>
+    </div>
+</body>
+</html>
